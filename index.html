@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa CEO - Time Portugal</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #F1EFE8;
+    color: #2C2C2A;
+    padding: 16px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #5F5E5A;
+    margin-bottom: 20px;
+  }
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .metric-card {
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .metric-card.ok { background: #EAF3DE; }
+  .metric-card.parcial { background: #FAEEDA; }
+  .metric-card.alerta { background: #FCEBEB; }
+  .metric-label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .metric-card.ok .metric-label { color: #27500A; }
+  .metric-card.parcial .metric-label { color: #633806; }
+  .metric-card.alerta .metric-label { color: #791F1F; }
+  .metric-value {
+    font-size: 26px;
+    font-weight: 600;
+  }
+  .metric-card.ok .metric-value { color: #173404; }
+  .metric-card.parcial .metric-value { color: #412402; }
+  .metric-card.alerta .metric-value { color: #501313; }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .filter-row label {
+    font-size: 13px;
+    color: #5F5E5A;
+  }
+  select {
+    flex: 1;
+    max-width: 220px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #D3D1C7;
+    background: white;
+    font-size: 14px;
+  }
+
+  .list-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #D3D1C7;
+    overflow: hidden;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #EDEBE4;
+  }
+  .row:last-child { border-bottom: none; }
+  .row.danger {
+    background: #FCEBEB;
+  }
+  .row-name {
+    flex: 1;
+    min-width: 0;
+  }
+  .row-name .name {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .row.danger .name { color: #791F1F; }
+  .row-name .group {
+    font-size: 12px;
+    color: #888780;
+  }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .badge.tudo { background: #C0DD97; color: #173404; }
+  .badge.parcial { background: #FAC775; color: #412402; }
+  .badge.alerta { background: #F09595; color: #501313; }
+
+  .legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #5F5E5A;
+    margin-top: 14px;
+  }
+  .legend span { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .dot.tudo { background: #639922; }
+  .dot.parcial { background: #EF9F27; }
+  .dot.alerta { background: #E24B4A; }
+
+  .footer-note {
+    font-size: 12px;
+    color: #888780;
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  @media (max-width: 420px) {
+    .metrics { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .metric-value { font-size: 20px; }
+    .metric-label { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Copa CEO — Time Portugal</h1>
+<div class="subtitle" id="subtitle">Semana 2 · fechamento hoje</div>
+
+<div class="metrics">
+  <div class="metric-card ok">
+    <div class="metric-label">Entregaram tudo</div>
+    <div class="metric-value" id="m-ok">3</div>
+  </div>
+  <div class="metric-card parcial">
+    <div class="metric-label">Parcial</div>
+    <div class="metric-value" id="m-parcial">5</div>
+  </div>
+  <div class="metric-card alerta">
+    <div class="metric-label">Em alerta</div>
+    <div class="metric-value" id="m-alerta">15</div>
+  </div>
+</div>
+
+<div class="filter-row">
+  <label for="group-filter">Filtrar grupo</label>
+  <select id="group-filter">
+    <option value="todos">Todos os grupos</option>
+  </select>
+</div>
+
+<div class="list-card" id="list"></div>
+
+<div class="legend">
+  <span><span class="dot tudo"></span>Fez tudo</span>
+  <span><span class="dot parcial"></span>Fez parcial</span>
+  <span><span class="dot alerta"></span>Não fez / não reportou</span>
+</div>
+
+<div class="footer-note">Atualizado manualmente a partir da planilha do desafio · não inclui participantes que saíram do grupo ou não fazem parte do time Portugal</div>
+
+<script>
+const data = [
+ {n:"Mayara Moreira", g:"Grupo 1", s2:"nada"},
+ {n:"Hyslléia Nunes", g:"Grupo 1", s2:"tudo"},
+ {n:"Késya Gomes", g:"Grupo 1", s2:"nada"},
+ {n:"Aline Vieira", g:"Grupo 2", s2:"vazio"},
+ {n:"Jady Mazzo", g:"Grupo 2", s2:"vazio"},
+ {n:"Tatiane De Freitas", g:"Grupo 2", s2:"vazio"},
+ {n:"Bruna Pereira", g:"Grupo 3", s2:"vazio"},
+ {n:"Leticia", g:"Grupo 3", s2:"parcial"},
+ {n:"Paola Stephani", g:"Grupo 3", s2:"vazio"},
+ {n:"Bruna Brandasse", g:"Grupo 3", s2:"vazio"},
+ {n:"Camila Melo", g:"Grupo 4", s2:"vazio"},
+ {n:"Luana Lara", g:"Grupo 4", s2:"parcial"},
+ {n:"Samara Marquiori", g:"Grupo 4", s2:"tudo"},
+ {n:"Monile Cunha", g:"Grupo 4", s2:"parcial"},
+ {n:"Karen Scorse", g:"Grupo 5", s2:"parcial"},
+ {n:"Mariana Ramos", g:"Grupo 5", s2:"vazio"},
+ {n:"Roberta", g:"Grupo 6", s2:"vazio"},
+ {n:"Millena Lutz", g:"Grupo 6", s2:"vazio"},
+ {n:"Juliana Momy", g:"Grupo 6", s2:"vazio"},
+ {n:"Luana Martins", g:"Grupo 6", s2:"vazio"},
+ {n:"Débora Pacheco", g:"Grupo 7", s2:"tudo"},
+ {n:"Amanda Alvarenga", g:"Grupo 7", s2:"parcial"},
+ {n:"Melina Silva", g:"Grupo 7", s2:"parcial"}
+];
+
+const groups = [...new Set(data.map(d => d.g))].sort();
+const sel = document.getElementById('group-filter');
+groups.forEach(g => {
+  const o = document.createElement('option');
+  o.value = g;
+  o.textContent = g;
+  sel.appendChild(o);
+});
+
+function statusInfo(s2) {
+  if (s2 === 'tudo') return { label: 'Fez tudo', cls: 'tudo', order: 0 };
+  if (s2 === 'parcial') return { label: 'Parcial', cls: 'parcial', order: 1 };
+  if (s2 === 'nada') return { label: 'Não fez', cls: 'alerta', order: 2 };
+  return { label: 'Não reportou', cls: 'alerta', order: 2 };
+}
+
+function render(filter) {
+  const list = filter === 'todos' ? data : data.filter(d => d.g === filter);
+  document.getElementById('m-ok').textContent = list.filter(d => d.s2 === 'tudo').length;
+  document.getElementById('m-parcial').textContent = list.filter(d => d.s2 === 'parcial').length;
+  document.getElementById('m-alerta').textContent = list.filter(d => d.s2 === 'nada' || d.s2 === 'vazio').length;
+
+  const sorted = [...list].sort((a, b) => statusInfo(b.s2).order - statusInfo(a.s2).order);
+  const container = document.getElementById('list');
+  container.innerHTML = '';
+  sorted.forEach(d => {
+    const info = statusInfo(d.s2);
+    const row = document.createElement('div');
+    row.className = 'row' + (info.order === 2 ? ' danger' : '');
+    row.innerHTML = `
+      <div class="row-name">
+        <div class="name">${d.n}</div>
+        <div class="group">${d.g}</div>
+      </div>
+      <span class="badge ${info.cls}">${info.label}</span>
+    `;
+    container.appendChild(row);
+  });
+}
+
+sel.addEventListener('change', e => render(e.target.value));
+render('todos');
+</script>
+
+</body>
+</html>
