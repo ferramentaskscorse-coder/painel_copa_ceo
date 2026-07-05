@@ -8,12 +8,8 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-  background: #F1EFE8;
-  color: #2C2C2A;
-  padding: 16px;
-  max-width: 720px;
-  margin: 0 auto;
-  min-height: 100vh;
+  background: #F1EFE8; color: #2C2C2A;
+  padding: 16px; max-width: 720px; margin: 0 auto; min-height: 100vh;
 }
 h1 { font-size: 20px; font-weight: 600; margin-bottom: 2px; }
 .subtitle { font-size: 13px; color: #5F5E5A; margin-bottom: 18px; }
@@ -32,22 +28,21 @@ h1 { font-size: 20px; font-weight: 600; margin-bottom: 2px; }
 
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
 .metric-card { border-radius: 10px; padding: 14px 10px; text-align: center; }
-.metric-card.ok     { background: #EAF3DE; }
-.metric-card.parcial{ background: #FAEEDA; }
-.metric-card.alerta { background: #FCEBEB; }
+.metric-card.ok      { background: #EAF3DE; }
+.metric-card.parcial { background: #FAEEDA; }
+.metric-card.alerta  { background: #FCEBEB; }
 .metric-label { font-size: 12px; margin-bottom: 3px; }
-.metric-card.ok     .metric-label { color: #27500A; }
-.metric-card.parcial.metric-label { color: #633806; }
-.metric-card.alerta .metric-label { color: #791F1F; }
+.metric-card.ok      .metric-label { color: #27500A; }
 .metric-card.parcial .metric-label { color: #633806; }
+.metric-card.alerta  .metric-label { color: #791F1F; }
 .metric-value { font-size: 22px; font-weight: 600; }
-.metric-card.ok     .metric-value { color: #173404; }
+.metric-card.ok      .metric-value { color: #173404; }
 .metric-card.parcial .metric-value { color: #412402; }
-.metric-card.alerta .metric-value { color: #501313; }
+.metric-card.alerta  .metric-value { color: #501313; }
 .metric-pct { font-size: 12px; margin-top: 1px; opacity: 0.85; }
-.metric-card.ok     .metric-pct { color: #27500A; }
+.metric-card.ok      .metric-pct { color: #27500A; }
 .metric-card.parcial .metric-pct { color: #633806; }
-.metric-card.alerta .metric-pct { color: #791F1F; }
+.metric-card.alerta  .metric-pct { color: #791F1F; }
 
 .filter-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .filter-row label { font-size: 13px; color: #5F5E5A; white-space: nowrap; }
@@ -70,19 +65,13 @@ select {
 .row-name .name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .row.danger .name { color: #791F1F; }
 .row-name .group { font-size: 12px; color: #888780; }
-.badge {
-  font-size: 12px; font-weight: 600;
-  padding: 3px 10px; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
-}
+.badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; }
 .badge.tudo    { background: #C0DD97; color: #173404; }
 .badge.parcial { background: #FAC775; color: #412402; }
 .badge.alerta  { background: #F09595; color: #501313; }
 .pts { font-size: 15px; font-weight: 600; min-width: 36px; text-align: right; flex-shrink: 0; }
 
-.sem-info {
-  padding: 40px 16px; text-align: center;
-  color: #888780; font-size: 15px;
-}
+.sem-info { padding: 40px 16px; text-align: center; color: #888780; font-size: 15px; }
 .sem-info span { display: block; font-size: 28px; margin-bottom: 8px; }
 
 .loading { text-align: center; padding: 48px 16px; color: #5F5E5A; font-size: 14px; }
@@ -94,9 +83,9 @@ select {
 .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #5F5E5A; margin-top: 14px; }
 .legend span { display: flex; align-items: center; gap: 4px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-.dot.tudo    { background: #639922; }
+.dot.tudo { background: #639922; }
 .dot.parcial { background: #EF9F27; }
-.dot.alerta  { background: #E24B4A; }
+.dot.alerta { background: #E24B4A; }
 
 .footer-note  { font-size: 11px; color: #AAA89E; margin-top: 14px; text-align: center; }
 .last-updated { font-size: 11px; color: #AAA89E; margin-top: 2px; text-align: center; }
@@ -149,12 +138,23 @@ select {
   <span><span class="dot parcial"></span>Parcial</span>
   <span><span class="dot alerta"></span>Em alerta / não reportou</span>
 </div>
-
 <div class="footer-note">Dados lidos em tempo real da planilha Copa CEO · Time Portugal</div>
 <div class="last-updated" id="last-updated"></div>
 
 <script>
-const SHEET_ID = '1b_vUPD9LqCDjQm38AOTWBJWxwGE6RKX1eW5ZAp7iie0';
+// ── CONFIG ────────────────────────────────────────────────
+// Adicione os gids das abas extra aqui (pegue da URL ao clicar na aba)
+// Exemplo: { 1: 123456789, 2: 987654321 }
+const EXTRA_GIDS = {
+  // 1: null,  ← adicione o gid quando tiver
+  // 2: null,
+  3: 1408856568,
+  // 4: null,
+  // 5: null,
+  // 6: null,
+};
+const SHEET_ID   = '1b_vUPD9LqCDjQm38AOTWBJWxwGE6RKX1eW5ZAp7iie0';
+const PUB_ID     = '2PACX-1vR3A8YFcEJ0ndmMSqasoP0NTpi0EomGO4tdh7uF2QNFWEapqIofm-DH96oJxm5imcj8qhZu63rghIb-';
 
 // ── CSV Parser ────────────────────────────────────────────
 function parseCSV(text) {
@@ -165,9 +165,9 @@ function parseCSV(text) {
     let cur = '', inQ = false;
     for (let i = 0; i < line.length; i++) {
       const c = line[i];
-      if (c === '"' && !inQ) { inQ = true; continue; }
-      if (c === '"' && inQ)  { if (line[i+1]==='"') { cur+='"'; i++; } else inQ=false; continue; }
-      if (c === ',' && !inQ) { cells.push(cur.trim()); cur=''; continue; }
+      if (c==='"' && !inQ) { inQ=true; continue; }
+      if (c==='"' && inQ)  { if(line[i+1]==='"'){cur+='"';i++;}else inQ=false; continue; }
+      if (c===',' && !inQ) { cells.push(cur.trim()); cur=''; continue; }
       cur += c;
     }
     cells.push(cur.trim());
@@ -176,35 +176,61 @@ function parseCSV(text) {
   return rows;
 }
 
-// ── Fetch ─────────────────────────────────────────────────
-async function fetchSheet(name) {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(name)}`;
+// ── Fetch helpers ─────────────────────────────────────────
+async function tryFetch(url) {
   try {
     const r = await fetch(url);
-    if (!r.ok) return null;
+    if (!r.ok) { console.warn('[PAINEL] HTTP', r.status, url); return null; }
     const t = await r.text();
-    if (!t || t.length < 10 || /invalid/i.test(t.slice(0,200))) return null;
+    if (!t || t.length < 20 || /invalid sheet/i.test(t.slice(0,300))) {
+      console.warn('[PAINEL] Empty/invalid response:', url);
+      return null;
+    }
     return parseCSV(t);
-  } catch { return null; }
+  } catch(e) { console.warn('[PAINEL] Fetch error:', e.message, url); return null; }
 }
-async function fetchByGid(gid) {
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
-  try {
-    const r = await fetch(url);
-    if (!r.ok) return null;
-    const t = await r.text();
-    if (!t || t.length < 10) return null;
-    return parseCSV(t);
-  } catch { return null; }
+
+function gvizUrl(sheetName) {
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+}
+function gvizGidUrl(gid) {
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${gid}`;
+}
+function pubGidUrl(gid) {
+  return `https://docs.google.com/spreadsheets/d/e/${PUB_ID}/pub?output=csv&gid=${gid}`;
+}
+
+async function fetchExtraTab(weekNum) {
+  // 1) Try by gid if configured
+  if (EXTRA_GIDS[weekNum]) {
+    const rows = await tryFetch(gvizGidUrl(EXTRA_GIDS[weekNum]))
+              || await tryFetch(pubGidUrl(EXTRA_GIDS[weekNum]));
+    if (rows) { console.log(`[PAINEL] Semana ${weekNum} carregada via gid`); return rows; }
+  }
+  // 2) Try by name (various spellings)
+  const names = [
+    `(Acompanhamento extra semana ${weekNum}) Controle - Capit\u00e3`,
+    `(Acompanhamento extra semana ${weekNum} ) Controle - Capit\u00e3`,
+    `(Acompanhamento extra semana ${weekNum}) Controle - Capita`,
+    `(Acompanhamento extra semana ${weekNum} ) Controle - Capita`,
+    `Acompanhamento extra semana ${weekNum}`,
+  ];
+  for (const name of names) {
+    console.log(`[PAINEL] Tentando aba: "${name}"`);
+    const rows = await tryFetch(gvizUrl(name));
+    if (rows) { console.log(`[PAINEL] Semana ${weekNum} carregada: "${name}"`); return rows; }
+  }
+  console.log(`[PAINEL] Semana ${weekNum}: nenhuma aba extra encontrada`);
+  return null;
 }
 
 // ── Status ────────────────────────────────────────────────
 function classifyStatus(val) {
-  if (!val || /^[\s​\u200b]*$/.test(val)) return 'pendente';
+  if (!val || /^[\s\u200b​]*$/.test(val)) return 'pendente';
   const v = val.toLowerCase();
   if (v.includes('fez tudo')) return 'tudo';
-  if (v.includes('fez ') || v === 'fez') return 'parcial';
-  if (v.includes('não fez') || v.includes('nao fez')) return 'nada';
+  if (v.includes('fez ') || v==='fez') return 'parcial';
+  if (v.includes('n\u00e3o fez') || v.includes('nao fez')) return 'nada';
   if (v.includes('fez')) return 'parcial';
   return 'pendente';
 }
@@ -213,61 +239,43 @@ function extractName(raw) {
   return raw.replace(/👩\s*/g,'').replace(/[—\-].*$/,'').replace(/\(.*\)/,'').trim();
 }
 
-// ── Name normalizer & matcher ─────────────────────────────
 function norm(s) {
   return (s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
     .toLowerCase().replace(/[^a-z\s]/g,'').replace(/\s+/g,' ').trim();
 }
 function namesMatch(a, b) {
-  const na = norm(a), nb = norm(b);
-  if (!na || !nb) return false;
-  if (na === nb) return true;
-  const wa = na.split(' ').filter(w=>w.length>2);
-  const wb = nb.split(' ').filter(w=>w.length>2);
-  // All words of shorter name found in longer?
-  const shorter = wa.length <= wb.length ? wa : wb;
-  const longer  = wa.length <= wb.length ? nb : na;
-  return shorter.length > 0 && shorter.every(w => longer.includes(w));
+  const na=norm(a), nb=norm(b);
+  if (!na||!nb) return false;
+  if (na===nb) return true;
+  const wa=na.split(' ').filter(w=>w.length>2);
+  const wb=nb.split(' ').filter(w=>w.length>2);
+  const shorter = wa.length<=wb.length ? wa : wb;
+  const longer  = wa.length<=wb.length ? nb : na;
+  return shorter.length>0 && shorter.every(w=>longer.includes(w));
 }
 
-// ── Stop-row detection ────────────────────────────────────
-const STOP_PATTERNS = [
-  'não fazem parte', 'nao fazem parte',
-  'participantes oficiais', 'saiu do grupo',
-  'não faz parte', 'nao faz parte'
-];
-function isStopRow(row) {
-  const text = (row[0]||'').toLowerCase();
-  return STOP_PATTERNS.some(p => text.includes(p));
-}
-function isExcludeRow(colB) {
-  const v = (colB||'').toLowerCase();
-  return STOP_PATTERNS.some(p => v.includes(p));
-}
+// ── Stop rows ─────────────────────────────────────────────
+const STOP_RE = /n[aã]o\s+faz(em)?\s+parte|participantes\s+oficiais|saiu\s+do\s+grupo/i;
+function isStopRow(row) { return STOP_RE.test(row[0]||''); }
+function isExcludeCol1(v) { return STOP_RE.test(v||''); }
 
 // ── Parse main tab ────────────────────────────────────────
 function parseMainTab(rows) {
   const participants = [];
   let currentGroup = '';
   for (const row of rows) {
-    if (!row || !row[0]) continue;
-    const col0 = row[0].trim();
-    const col1 = (row[1]||'').trim();
-    // Group header (no emoji, starts with "Grupo N")
+    if (!row||!row[0]) continue;
+    const col0 = row[0].trim(), col1 = (row[1]||'').trim();
     if (/^grupo\s+\d/i.test(col0) && !col0.includes('👩')) {
       const m = col0.match(/^(Grupo\s+\d+)/i);
       if (m) currentGroup = m[1].replace(/\s+/,' ');
       continue;
     }
-    // Must be participant
     if (!col0.includes('👩')) continue;
-    // Exclude if col B says out/not part
-    if (isExcludeRow(col1)) continue;
+    if (isExcludeCol1(col1)) continue;
     const name = extractName(col0);
-    if (!name || name.length < 2) continue;
-    participants.push({
-      name,
-      group: currentGroup,
+    if (!name||name.length<2) continue;
+    participants.push({ name, group: currentGroup,
       weeks: {
         1: classifyStatus(row[3]),
         2: classifyStatus(row[4]),
@@ -281,251 +289,169 @@ function parseMainTab(rows) {
   return participants;
 }
 
-// ── Parse extra tab ───────────────────────────────────────
-// Detects header row, finds the column for "Semana N", matches names
+// ── Merge extra tab ───────────────────────────────────────
 function mergeExtraTab(participants, rows, weekNum) {
-  if (!rows || rows.length < 2) return;
-
-  // Find header row (first row with a "semana" cell)
-  let headerIdx = -1, statusColIdx = -1, nameColIdx = 0;
-  for (let i = 0; i < Math.min(rows.length, 5); i++) {
-    const r = rows[i];
-    for (let c = 0; c < r.length; c++) {
-      const cell = (r[c]||'').toLowerCase();
-      if (cell.includes('semana') && cell.includes(String(weekNum))) {
-        headerIdx = i;
-        statusColIdx = c;
-        break;
+  if (!rows||rows.length<2) return;
+  // Find header row and the column for this semana
+  let headerIdx=-1, statusCol=-1;
+  for (let i=0; i<Math.min(rows.length,5); i++) {
+    for (let c=0; c<rows[i].length; c++) {
+      const cell=(rows[i][c]||'').toLowerCase();
+      if (cell.includes('semana')&&cell.includes(String(weekNum))) {
+        headerIdx=i; statusCol=c; break;
       }
     }
-    if (headerIdx >= 0) break;
+    if (headerIdx>=0) break;
   }
+  const dataStart = headerIdx>=0 ? headerIdx+1 : 1;
+  const useCol    = statusCol>=0 ? statusCol : 1;
+  console.log(`[PAINEL] Semana ${weekNum}: headerRow=${headerIdx}, statusCol=${useCol}`);
 
-  // If no "Semana N" header found, try col 1 as fallback
-  const dataStart = headerIdx >= 0 ? headerIdx + 1 : 1;
-  const useCol = statusColIdx >= 0 ? statusColIdx : 1;
-
-  for (let i = dataStart; i < rows.length; i++) {
-    const row = rows[i];
-    if (!row || !row[0]) continue;
-    // Stop at summary/exclusion rows
-    if (isStopRow(row)) break;
-    const rawName = (row[nameColIdx]||'').trim();
-    if (!rawName || rawName.length < 2) continue;
-    // Skip if cell looks like a header repeat
-    if (/^nome/i.test(rawName) || /^participante/i.test(rawName)) continue;
-
-    const val = (row[useCol]||'').trim();
+  const BETTER = {tudo:3,parcial:2,nada:1,pendente:0};
+  for (let i=dataStart; i<rows.length; i++) {
+    const row=rows[i];
+    if (!row||!row[0]) continue;
+    if (isStopRow(row)) { console.log(`[PAINEL] Semana ${weekNum}: parou na linha ${i}`); break; }
+    const rawName=(row[0]||'').trim();
+    if (!rawName||rawName.length<2) continue;
+    if (/^nome$/i.test(rawName)||/^participante/i.test(rawName)) continue;
+    const val=(row[useCol]||'').trim();
     if (!val) continue;
-    const status = classifyStatus(val);
-
-    // Find matching participant
-    const participant = participants.find(p => namesMatch(p.name, rawName));
-    if (!participant) continue;
-
-    // Override main tab data: extra tab wins if status is better
-    const current = participant.weeks[weekNum];
-    const better = { tudo:3, parcial:2, nada:1, pendente:0 };
-    if ((better[status]||0) > (better[current]||0)) {
-      participant.weeks[weekNum] = status;
-    }
+    const status=classifyStatus(val);
+    const p=participants.find(p=>namesMatch(p.name,rawName));
+    if (!p) { console.log(`[PAINEL] Sem match: "${rawName}"`); continue; }
+    if ((BETTER[status]||0)>(BETTER[p.weeks[weekNum]]||0)) p.weeks[weekNum]=status;
   }
 }
 
 // ── Constants ─────────────────────────────────────────────
-const STATUS_ORDER = { tudo:0, parcial:1, nada:2, pendente:3 };
-const STATUS_LABEL = { tudo:'Fez tudo', parcial:'Parcial', nada:'Não fez', pendente:'Não reportou' };
-const STATUS_CLS   = { tudo:'tudo', parcial:'parcial', nada:'alerta', pendente:'alerta' };
-const STATUS_PTS   = { tudo:2, parcial:1, nada:0, pendente:0 };
+const S_ORDER={tudo:0,parcial:1,nada:2,pendente:3};
+const S_LABEL={tudo:'Fez tudo',parcial:'Parcial',nada:'Não fez',pendente:'Não reportou'};
+const S_CLS  ={tudo:'tudo',parcial:'parcial',nada:'alerta',pendente:'alerta'};
+const S_PTS  ={tudo:2,parcial:1,nada:0,pendente:0};
 
-function totalPts(p) {
-  return Object.values(p.weeks).reduce((s,v)=>s+(STATUS_PTS[v]||0),0);
-}
-function weekHasData(weekNum) {
-  return participants.some(p => p.weeks[weekNum] !== 'pendente');
-}
+function totalPts(p){return Object.values(p.weeks).reduce((s,v)=>s+(S_PTS[v]||0),0);}
+function weekHasData(w){return participants.some(p=>p.weeks[w]!=='pendente');}
 
 // ── State ─────────────────────────────────────────────────
-let participants = [];
-let currentWeek = 1;
-let currentFilter = 'todos';
-let currentView = 'semana';
+let participants=[], currentWeek=1, currentFilter='todos', currentView='semana';
 
 // ── Render ────────────────────────────────────────────────
 function render() {
-  const filtered = currentFilter === 'todos'
-    ? participants
-    : participants.filter(p => p.group === currentFilter);
-
+  const filtered = currentFilter==='todos' ? participants : participants.filter(p=>p.group===currentFilter);
   const hasDados = weekHasData(currentWeek);
-  const total   = filtered.length;
-  const ok      = filtered.filter(p=>p.weeks[currentWeek]==='tudo').length;
-  const parcial = filtered.filter(p=>p.weeks[currentWeek]==='parcial').length;
-  const alerta  = filtered.filter(p=>['nada','pendente'].includes(p.weeks[currentWeek])).length;
+  const total=filtered.length;
+  const ok     =filtered.filter(p=>p.weeks[currentWeek]==='tudo').length;
+  const parcial=filtered.filter(p=>p.weeks[currentWeek]==='parcial').length;
+  const alerta =filtered.filter(p=>['nada','pendente'].includes(p.weeks[currentWeek])).length;
 
-  // Metrics
-  document.getElementById('m-ok').textContent      = hasDados ? ok      : '—';
-  document.getElementById('m-parcial').textContent = hasDados ? parcial : '—';
-  document.getElementById('m-alerta').textContent  = hasDados ? alerta  : '—';
-  document.getElementById('m-ok-pct').textContent      = (hasDados&&total) ? Math.round(ok/total*100)+'%'      : '';
-  document.getElementById('m-parcial-pct').textContent = (hasDados&&total) ? Math.round(parcial/total*100)+'%' : '';
-  document.getElementById('m-alerta-pct').textContent  = (hasDados&&total) ? Math.round(alerta/total*100)+'%'  : '';
-  document.getElementById('metrics-section').style.opacity = currentView==='ranking' ? '0.4' : '1';
+  document.getElementById('m-ok').textContent     =hasDados?ok    :'—';
+  document.getElementById('m-parcial').textContent=hasDados?parcial:'—';
+  document.getElementById('m-alerta').textContent =hasDados?alerta :'—';
+  document.getElementById('m-ok-pct').textContent     =(hasDados&&total)?Math.round(ok/total*100)+'%'     :'';
+  document.getElementById('m-parcial-pct').textContent=(hasDados&&total)?Math.round(parcial/total*100)+'%':'';
+  document.getElementById('m-alerta-pct').textContent =(hasDados&&total)?Math.round(alerta/total*100)+'%' :'';
+  document.getElementById('metrics-section').style.opacity=currentView==='ranking'?'0.4':'1';
 
-  const container = document.getElementById('list');
-  container.innerHTML = '';
+  const container=document.getElementById('list');
+  container.innerHTML='';
 
-  // ── Sem dados ──
-  if (currentView === 'semana' && !hasDados) {
-    container.innerHTML = `
-      <div class="sem-info">
-        <span>📋</span>
-        Ainda sem informações para a Semana ${currentWeek}
-      </div>`;
+  if (currentView==='semana'&&!hasDados) {
+    container.innerHTML=`<div class="sem-info"><span>📋</span>Ainda sem informações para a Semana ${currentWeek}</div>`;
     return;
   }
-
-  // ── Ranking ──
-  if (currentView === 'ranking') {
-    const sorted = [...filtered].sort((a,b)=>totalPts(b)-totalPts(a));
-    sorted.forEach((p,i) => {
-      const pts = totalPts(p);
-      const row = document.createElement('div');
-      row.className = 'row';
-      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':null;
-      row.innerHTML = medal
-        ? `<div class="medal">${medal}</div>`
-        : `<div class="rank">${i+1}º</div>`;
-      row.innerHTML += `
-        <div class="row-name">
-          <div class="name">${p.name}</div>
-          <div class="group">${p.group}</div>
-        </div>
-        <div class="pts">${pts}p</div>`;
+  if (currentView==='ranking') {
+    [...filtered].sort((a,b)=>totalPts(b)-totalPts(a)).forEach((p,i)=>{
+      const pts=totalPts(p);
+      const row=document.createElement('div'); row.className='row';
+      const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':null;
+      row.innerHTML=(medal?`<div class="medal">${medal}</div>`:`<div class="rank">${i+1}º</div>`)
+        +`<div class="row-name"><div class="name">${p.name}</div><div class="group">${p.group}</div></div><div class="pts">${pts}p</div>`;
       container.appendChild(row);
     });
     return;
   }
-
-  // ── Semana ──
-  const sorted = [...filtered].sort((a,b)=>STATUS_ORDER[a.weeks[currentWeek]]-STATUS_ORDER[b.weeks[currentWeek]]);
-  sorted.forEach(p => {
-    const s = p.weeks[currentWeek];
-    const isDanger = ['nada','pendente'].includes(s);
-    const row = document.createElement('div');
-    row.className = 'row' + (isDanger ? ' danger' : '');
-    row.innerHTML = `
-      <div class="row-name">
-        <div class="name">${p.name}</div>
-        <div class="group">${p.group}</div>
-      </div>
-      <span class="badge ${STATUS_CLS[s]}">${STATUS_LABEL[s]}</span>`;
+  [...filtered].sort((a,b)=>S_ORDER[a.weeks[currentWeek]]-S_ORDER[b.weeks[currentWeek]]).forEach(p=>{
+    const s=p.weeks[currentWeek];
+    const row=document.createElement('div');
+    row.className='row'+(['nada','pendente'].includes(s)?' danger':'');
+    row.innerHTML=`<div class="row-name"><div class="name">${p.name}</div><div class="group">${p.group}</div></div><span class="badge ${S_CLS[s]}">${S_LABEL[s]}</span>`;
     container.appendChild(row);
   });
-
-  if (!container.children.length) {
-    container.innerHTML = '<div style="padding:24px;text-align:center;font-size:14px;color:#888780">Nenhuma participante encontrada.</div>';
-  }
+  if(!container.children.length) container.innerHTML='<div style="padding:24px;text-align:center;font-size:14px;color:#888780">Nenhuma participante encontrada.</div>';
 }
 
-// ── Build week tabs ────────────────────────────────────────
+// ── Tabs & Filter ─────────────────────────────────────────
 function buildWeekTabs() {
-  const container = document.getElementById('week-tabs');
-  container.innerHTML = '';
-
-  // Last week with data = "fechando"
-  let lastWithData = 0;
-  for (let w=1; w<=6; w++) if (weekHasData(w)) lastWithData = w;
-
-  for (let w=1; w<=6; w++) {
-    const hasData = weekHasData(w);
-    const btn = document.createElement('button');
-    btn.className = 'week-tab'
-      + (w===currentWeek ? ' active' : '')
-      + (!hasData ? ' sem-dados' : '')
-      + (w===lastWithData ? ' fechando' : '');
-    btn.textContent = `Semana ${w}`;
-    const wn = w;
-    btn.onclick = () => {
-      currentWeek = wn; currentView = 'semana';
+  const ct=document.getElementById('week-tabs'); ct.innerHTML='';
+  let last=0; for(let w=1;w<=6;w++) if(weekHasData(w)) last=w;
+  for(let w=1;w<=6;w++){
+    const btn=document.createElement('button');
+    btn.className='week-tab'+(w===currentWeek?' active':'')+(weekHasData(w)?'':' sem-dados')+(w===last?' fechando':'');
+    btn.textContent=`Semana ${w}`;
+    const wn=w;
+    btn.onclick=()=>{
+      currentWeek=wn; currentView='semana';
       document.querySelectorAll('.week-tab').forEach(b=>b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('subtitle').textContent = `Semana ${currentWeek} · ${participants.length} participantes ativas`;
+      document.getElementById('subtitle').textContent=`Semana ${currentWeek} · ${participants.length} participantes ativas`;
       render();
     };
-    container.appendChild(btn);
+    ct.appendChild(btn);
   }
-
-  const rankBtn = document.createElement('button');
-  rankBtn.className = 'week-tab ranking-btn';
-  rankBtn.textContent = '🏆 Ranking';
-  rankBtn.onclick = () => {
-    currentView = currentView==='ranking' ? 'semana' : 'ranking';
+  const rb=document.createElement('button');
+  rb.className='week-tab ranking-btn';
+  rb.textContent='🏆 Ranking';
+  rb.onclick=()=>{
+    currentView=currentView==='ranking'?'semana':'ranking';
     document.querySelectorAll('.week-tab').forEach(b=>b.classList.remove('active'));
-    if (currentView==='ranking') {
-      rankBtn.classList.add('active');
-      document.getElementById('subtitle').textContent = `Ranking geral · ${participants.length} participantes`;
+    if(currentView==='ranking'){
+      rb.classList.add('active');
+      document.getElementById('subtitle').textContent=`Ranking geral · ${participants.length} participantes`;
     } else {
-      container.querySelectorAll('.week-tab:not(.ranking-btn)')[currentWeek-1]?.classList.add('active');
-      document.getElementById('subtitle').textContent = `Semana ${currentWeek} · ${participants.length} participantes ativas`;
+      ct.querySelectorAll('.week-tab:not(.ranking-btn)')[currentWeek-1]?.classList.add('active');
+      document.getElementById('subtitle').textContent=`Semana ${currentWeek} · ${participants.length} participantes ativas`;
     }
     render();
   };
-  container.appendChild(rankBtn);
+  ct.appendChild(rb);
 }
 
 function buildGroupFilter() {
-  const sel = document.getElementById('group-filter');
-  sel.innerHTML = '<option value="todos">Todos os grupos</option>';
-  [...new Set(participants.map(p=>p.group))].filter(Boolean).sort().forEach(g => {
-    const o = document.createElement('option');
-    o.value = g; o.textContent = g; sel.appendChild(o);
+  const sel=document.getElementById('group-filter');
+  sel.innerHTML='<option value="todos">Todos os grupos</option>';
+  [...new Set(participants.map(p=>p.group))].filter(Boolean).sort().forEach(g=>{
+    const o=document.createElement('option'); o.value=g; o.textContent=g; sel.appendChild(o);
   });
-  sel.onchange = e => { currentFilter = e.target.value; render(); };
+  sel.onchange=e=>{currentFilter=e.target.value; render();};
 }
 
 // ── Init ──────────────────────────────────────────────────
 async function init() {
-  // Main tab
-  let mainRows = await fetchSheet('Responsável - Nome e Telefone')
-                 || await fetchByGid(0);
+  let mainRows = await tryFetch(gvizUrl('Respons\u00e1vel - Nome e Telefone'))
+              || await tryFetch(gvizGidUrl(0));
   if (!mainRows) {
-    document.getElementById('loading').innerHTML =
-      '<div class="error-msg">Não foi possível carregar os dados.<br>Verifique se a planilha está publicada na web.</div>';
+    document.getElementById('loading').innerHTML='<div class="error-msg">Não foi possível carregar os dados.<br>Verifique se a planilha está publicada na web.</div>';
     return;
   }
   participants = parseMainTab(mainRows);
+  console.log(`[PAINEL] ${participants.length} participantes carregadas da aba principal`);
 
-  // Extra tabs: try all semana 1-6
-  const variants = (n) => [
-    `(Acompanhamento extra semana ${n} ) Controle - Capitã`,
-    `(Acompanhamento extra semana ${n}) Controle - Capitã`,
-    `Acompanhamento extra semana ${n} - Controle - Capitã`,
-    `Acompanhamento extra semana ${n}`,
-    `Controle - Capitã (Acompanhamento extra semana ${n})`,
-  ];
-
+  // Fetch all extra tabs in parallel
   await Promise.all(
-    Array.from({length:6},(_,i)=>i+1).map(async w => {
-      for (const name of variants(w)) {
-        const rows = await fetchSheet(name);
-        if (rows) { mergeExtraTab(participants, rows, w); return; }
-      }
+    Array.from({length:6},(_,i)=>i+1).map(async w=>{
+      const rows=await fetchExtraTab(w);
+      if (rows) mergeExtraTab(participants, rows, w);
     })
   );
 
-  // Current week = last with any data
-  let lastWithData = 1;
-  for (let w=1; w<=6; w++) if (weekHasData(w)) lastWithData = w;
-  currentWeek = lastWithData;
-
-  buildGroupFilter();
-  buildWeekTabs();
-
-  document.getElementById('loading').style.display = 'none';
-  document.getElementById('list').style.display = 'block';
-  document.getElementById('subtitle').textContent = `Semana ${currentWeek} · ${participants.length} participantes ativas`;
-  document.getElementById('last-updated').textContent = `Atualizado em ${new Date().toLocaleString('pt-BR')}`;
+  let last=1; for(let w=1;w<=6;w++) if(weekHasData(w)) last=w;
+  currentWeek=last;
+  buildGroupFilter(); buildWeekTabs();
+  document.getElementById('loading').style.display='none';
+  document.getElementById('list').style.display='block';
+  document.getElementById('subtitle').textContent=`Semana ${currentWeek} · ${participants.length} participantes ativas`;
+  document.getElementById('last-updated').textContent=`Atualizado em ${new Date().toLocaleString('pt-BR')}`;
   render();
 }
 
